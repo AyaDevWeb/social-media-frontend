@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import useAuth from '../../../hooks/useAuth';
 import { Global } from '../../../helpers/global';
 import { Link } from 'react-router-dom';
-import { serializeForm } from '../../../../helpers/serializeForm.jsx';
+import { serializeForm } from '../../../helpers/serializeForm.jsx';
 import { buildAvatarUrl } from '../../../helpers/avatar';
 import avatar from '../../../assets/img/user.png';
 import useTemporaryStatus from '../../../hooks/useTemporaryStatus';
