@@ -5,7 +5,8 @@ import UserPreview from "../user/userPreview/UserPreview";
 import { Link } from "react-router-dom";
 import avatar from '../../assets/img/user.png';
 import { buildAvatarUrl } from '../../helpers/avatar';
-import '../../assets/css/CommentSection.css';
+import '../../assets/css/commentSection.css';
+
 
 export const CommentSection = ({ postId, auth }) => {
     const socket = useSocket();
