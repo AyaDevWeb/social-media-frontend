@@ -1,0 +1,88 @@
+:root {
+    /* 🎨 Color de marca reutilizable */
+    --bs-purple-brand: #875ad9;
+    --bs-purple-brand-hover: #6f3fc2;
+}
+
+/* ---🎨 Botones personalizados--- */
+
+/* Botón principal con color de marca */
+.btn-purple {
+    background-color: var(--bs-purple-brand);
+    color: #fff;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-purple:hover {
+    background-color: var(--bs-purple-brand-hover);
+}
+
+/* Botón de acción peligrosa (eliminar, cancelar, etc.) */
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-danger:hover {
+    background-color: #b02a37;
+}
+
+/* ---📌 Botón de cierre en alertas--- */
+
+/* Posiciona el botón de cierre en la esquina superior derecha */
+.alert-dismissible .btn-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    color: var(--bs-body-color);
+    /* Se adapta al tema */
+}
+
+/* ---🌙 Botón modo oscuro--- */
+
+/* Botón circular con fondo transparente */
+.fancy-toggle {
+    background-color: transparent;
+    border: none;
+    padding: 0.25rem;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+/* Icono dentro del botón */
+.fancy-toggle__icon {
+    width: 24px;
+    height: 24px;
+    transition: filter 0.3s ease;
+}
+
+/* Estilo en modo oscuro */
+[data-bs-theme="dark"] .fancy-toggle {
+    background-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .fancy-toggle__icon {
+    filter: invert(100%);
+}
+
+/* ---📱 Responsive--- */
+
+/* Botones ocupan ancho completo en pantallas pequeñas */
+@media (max-width: 576px) {
+
+    .btn-purple,
+    .btn-danger {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .fancy-toggle__icon { width: 20px; height: 20px; }
+}
+
+@media (max-width: 480px) {
+    .fancy-toggle { padding: 0.15rem; }
+}

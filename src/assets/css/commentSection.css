@@ -1,0 +1,98 @@
+:root {
+    --bs-purple-brand: #875ad9;
+}
+
+/* === 💬 Contenedor general de comentarios === */
+.comments-wrapper {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+}
+
+/* === 🗨️ Comentario individual === */
+.comment {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--bs-border-color);
+    transition: background-color 0.2s ease;
+}
+
+/* === 👤 Encabezado del comentario === */
+.comment__user-info {
+    cursor: pointer;
+}
+
+.comment__user-info span {
+    color: var(--bs-body-color);
+}
+
+.comment small {
+    color: var(--bs-secondary-color);
+}
+
+.comment p {
+    color: var(--bs-body-color);
+}
+
+/* === 🎯 Reacciones === */
+.reaction-btn {
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 6px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.reaction-btn:hover {
+    background-color: var(--bs-border-color);
+}
+
+.reaction-btn.clicked {
+    transform: scale(1.1);
+}
+
+.reaction-btn.active {
+    background-color: #e8dcff;
+    color: var(--bs-purple-brand);
+}
+
+/* === 🪄 Preview flotante del usuario === */
+.floating-preview {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    z-index: 1000;
+}
+
+[data-bs-theme="dark"] .floating-preview {
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+}
+
+.comment__author-name {
+    color: var(--bs-body-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .comments-wrapper { padding: 0.75rem; }
+    .comment { padding: 0.75rem; }
+    .reaction-btn { padding: 0.2rem 0.4rem; font-size: 0.8rem; }
+}
+
+@media (max-width: 480px) {
+    .comments-wrapper { padding: 0.5rem; }
+    .comment { padding: 0.5rem; font-size: 0.95rem; }
+    .floating-preview { display: none; }
+}

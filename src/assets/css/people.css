@@ -1,0 +1,37 @@
+
+.user-card__avatar {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--bs-purple-brand);
+}
+
+.user-card__message-btn {
+    border: 1px solid var(--bs-purple-brand);
+    color: var(--bs-purple-brand);
+    background-color: transparent;
+}
+
+.user-card__message-btn:hover {
+    background-color: var(--bs-purple-brand);
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .user-card__message-btn {
+    border-color: #8fb3ff;
+    color: #8fb3ff;
+}
+
+[data-bs-theme="dark"] .user-card__message-btn:hover {
+    background-color: #8fb3ff;
+    color: #0f1728;
+}
+
+@media (max-width: 768px) {
+    .user-card__avatar { width: 52px; height: 52px; }
+}
+
+@media (max-width: 480px) {
+    .user-card__avatar { width: 44px; height: 44px; }
+}

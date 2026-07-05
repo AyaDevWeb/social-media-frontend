@@ -1,0 +1,254 @@
+:root {
+    --bs-purple-brand: #875ad9;
+}
+
+/* --- SIDEBAR ESTILO OLYMPUS --- */
+
+/* Contenedor principal del sidebar derecho */
+.layout__aside {
+    background-color: var(--bs-body-bg);
+    padding: 2rem 1rem;
+    border-left: 1px solid var(--bs-border-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    color: var(--bs-body-color);
+}
+
+/* Encabezado */
+.aside__header {
+    margin-bottom: 1.5rem;
+}
+
+.aside__title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--bs-purple-brand);
+}
+
+/* Avatar */
+.general-info__container-avatar {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.container-avatar__img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--bs-purple-brand);
+    max-width: 100%;
+}
+
+/* Nombre y nick */
+.general-info__container-names {
+    text-align: center;
+}
+
+.container-names__name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+.container-names__nickname {
+    font-size: 0.85rem;
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+}
+
+/* Estadísticas */
+.profile-info__stats {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.following__link {
+    display: flex;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--bs-body-color);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.following__link:hover {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.following__title {
+    font-weight: 500;
+}
+
+.following__number {
+    font-weight: 600;
+    color: var(--bs-purple-brand);
+}
+
+/* Formulario de publicación */
+.aside__container-form {
+    margin-top: 2rem;
+}
+
+.form-post__label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: var(--bs-body-color);
+}
+
+.form-post__textarea {
+    width: 100%;
+    min-height: 80px;
+    resize: vertical;
+    padding: 0.5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+}
+
+.form-post__textarea::placeholder {
+    color: var(--bs-secondary-color);
+}
+
+.form-post__image {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.preview-image {
+    max-width: 100%;
+    height: auto;
+    margin-top: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--bs-border-color);
+}
+
+/* Botón de enviar */
+.form-post__btn-submit {
+    margin-top: 1rem;
+    width: 100%;
+    background-color: var(--bs-purple-brand);
+    color: #fff;
+    border: none;
+    padding: 0.6rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-post__btn-submit:hover {
+    background-color: #6a3fc2;
+}
+
+/* Alertas */
+.alert {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+}
+
+/* --- SIDEBAR IZQUIERDO: BIOGRAFÍA + REDES --- */
+
+.profile__sidebar-left {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* Tarjetas internas del sidebar izquierdo */
+.profile__sidebar-left .card {
+    background-color: var(--bs-body-bg);
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1rem;
+    padding: 1rem;
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .profile__sidebar-left .card {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.05);
+}
+
+/* 🧑 Título y texto de biografía */
+.profile__sidebar-left .card-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--bs-body-color);
+}
+
+.profile__sidebar-left .card-text {
+    font-size: 0.95rem;
+    color: var(--bs-secondary-color);
+    line-height: 1.5;
+}
+
+/* 🌐 Lista de redes sociales */
+.profile__sidebar-left ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.profile__sidebar-left li {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+
+.profile__sidebar-left li i {
+    color: var(--bs-purple-brand);
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+.profile__sidebar-left li a {
+    color: var(--bs-body-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.profile__sidebar-left li a:hover {
+    color: var(--bs-purple-brand);
+}
+
+/* 📱 Responsive: ajustes para móvil */
+@media (max-width: 768px) {
+    .profile__sidebar-left {
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .profile__sidebar-left .card {
+        padding: 0.75rem;
+    }
+
+    .profile__sidebar-left .card-title {
+        font-size: 1rem;
+    }
+
+    .profile__sidebar-left .card-text {
+        font-size: 0.9rem;
+    }
+
+    .profile__sidebar-left li {
+        font-size: 0.9rem;
+    }
+}

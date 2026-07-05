@@ -1,0 +1,228 @@
+:root {
+    --config-bg: color-mix(in srgb, var(--bs-body-bg) 82%, #9ec8ff 18%);
+    --config-card: color-mix(in srgb, var(--bs-body-bg) 90%, #ffffff 10%);
+    --config-border: color-mix(in srgb, var(--bs-border-color) 75%, #7bb0ff 25%);
+    --config-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+    --config-accent: #2f73de;
+    --config-accent-hover: #1f58b4;
+}
+
+.config-page__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.config-page__subtitle {
+    margin: 0;
+    color: var(--bs-secondary-color);
+    font-size: 0.95rem;
+}
+
+.config-page {
+    background: radial-gradient(circle at 10% 0%, rgba(47, 115, 222, 0.14), transparent 38%), var(--config-bg);
+    border: 1px solid var(--config-border);
+    border-radius: 20px;
+    padding: 1rem;
+}
+
+.config-alert {
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.config-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.config-card {
+    background: var(--config-card);
+    border: 1px solid var(--config-border);
+    border-radius: 18px;
+    padding: 1rem;
+    box-shadow: var(--config-shadow);
+}
+
+.config-card__title {
+    margin: 0 0 0.85rem 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.config-cover-preview {
+    border-radius: 14px;
+    overflow: hidden;
+    height: 170px;
+    border: 1px solid var(--config-border);
+}
+
+.config-cover-preview__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.config-avatar-preview {
+    width: max-content;
+    margin: -36px auto 0 auto;
+    background: var(--config-card);
+    border-radius: 999px;
+    padding: 4px;
+    border: 1px solid var(--config-border);
+}
+
+.config-avatar-preview__img {
+    width: 92px;
+    height: 92px;
+    border-radius: 999px;
+    object-fit: cover;
+    display: block;
+}
+
+.config-file-grid {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.config-file-field label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.config-file-field input[type="file"] {
+    width: 100%;
+    border: 1px dashed var(--config-border);
+    background: var(--bs-body-bg);
+    border-radius: 10px;
+    padding: 0.45rem;
+}
+
+.config-fields-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.config-field {
+    margin: 0;
+}
+
+.config-field label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.config-field input,
+.config-field textarea {
+    width: 100%;
+    border: 1px solid var(--config-border);
+    border-radius: 10px;
+    background: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    padding: 0.65rem 0.75rem;
+}
+
+.config-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.config-field input:focus,
+.config-field textarea:focus {
+    outline: none;
+    border-color: var(--config-accent);
+    box-shadow: 0 0 0 3px rgba(47, 115, 222, 0.15);
+}
+
+.config-actions {
+    margin-top: 0.9rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.config-save-btn {
+    border: none;
+    border-radius: 10px;
+    background: var(--config-accent);
+    color: #fff;
+    font-weight: 700;
+    padding: 0.72rem 1.2rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.config-save-btn:hover {
+    background: var(--config-accent-hover);
+    transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+    .config-page {
+        padding: 1.35rem;
+    }
+
+    .config-layout {
+        grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.5fr);
+        gap: 1.1rem;
+    }
+
+    .config-file-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .config-fields-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .config-field--full {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1200px) {
+    .config-cover-preview {
+        height: 210px;
+    }
+
+    .config-avatar-preview {
+        margin-top: -44px;
+    }
+
+    .config-avatar-preview__img {
+        width: 108px;
+        height: 108px;
+    }
+}
+
+@media (max-width: 450px) {
+    .config-page__subtitle {
+        font-size: 0.88rem;
+    }
+
+    .config-cover-preview {
+        height: 145px;
+    }
+
+    .config-avatar-preview__img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .config-actions {
+        justify-content: stretch;
+    }
+
+    .config-save-btn {
+        width: 100%;
+    }
+}

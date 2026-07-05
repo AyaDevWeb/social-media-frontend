@@ -1,0 +1,760 @@
+/* === Estructura general de la página de conversación === */
+/* === Estructura general de la página de conversación === */
+.chat-page {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px;
+    min-height: calc(100vh - 90px);
+    box-sizing: border-box;
+}
+
+/* Panel principal donde se muestra el chat */
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid rgba(135, 90, 217, 0.14);
+    box-shadow: 0 18px 48px rgba(28, 17, 57, 0.04);
+    padding: 20px;
+}
+
+/* === Ventana de mensajes (historial) === */
+.chat-window {
+    padding: 20px;
+    max-height: 70vh;
+    overflow-y: auto;
+    border-radius: 24px;
+    background-color: #f8f6ff;
+    border: 1px solid rgba(135, 90, 217, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    margin-bottom: 15px;
+}
+
+.chat-window h2 {
+    margin-bottom: 16px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #2b2b42;
+}
+
+.chat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* === Burbuja de mensaje === */
+.message-bubble {
+    max-width: 78%;
+    margin: 10px 0;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background-color: #f5f4fb;
+    animation: fadeIn 0.25s ease-in;
+    line-height: 1.5;
+    box-shadow: 0 6px 18px rgba(47, 39, 82, 0.04);
+}
+
+.message-bubble.mine {
+    background-image: linear-gradient(135deg, #eef2ff 0%, #dae2ff 100%);
+    align-self: flex-end;
+    border-top-right-radius: 4px;
+}
+
+.message-bubble.theirs {
+    background-color: #ffffff;
+    align-self: flex-start;
+    border-top-left-radius: 4px;
+}
+
+/* Imagen dentro de la burbuja */
+.bubble-image {
+    max-width: 220px;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+/* Audio dentro de la burbuja */
+.bubble-audio {
+    width: 100%;
+    max-width: 250px;
+    margin-top: 6px;
+    border-radius: 6px;
+    background: #f9f9f9;
+    outline: none;
+}
+
+/* Timestamp debajo del mensaje */
+.message-timestamp {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 4px;
+    text-align: right;
+}
+
+/* Nombre del emisor */
+.sender-name {
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+/* Texto del mensaje */
+.message-text {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* === Animación de entrada de mensajes === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Área de entrada de texto y acciones === */
+.chat-input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(135, 90, 217, 0.15);
+    border-radius: 18px;
+    margin-top: 12px;
+    box-shadow: 0 12px 30px rgba(102, 70, 172, 0.06);
+}
+
+/* Campo de texto */
+.chat-input input[type="text"],
+input.input-text {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 1px solid rgba(135, 90, 217, 0.2);
+    border-radius: 14px;
+    background-color: #f9f8ff;
+    outline: none;
+}
+
+/* Estado cuando se supera el límite de caracteres */
+input.input-text.over-limit {
+    border-color: #f7524f;
+    box-shadow: 0 0 0 2px rgba(247, 82, 79, 0.2);
+}
+
+/* Botón de envío */
+.chat-input button {
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    background-color: #875ad9;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.chat-input button:hover {
+    background-color: #6f3dc5;
+    transform: translateY(-1px);
+}
+
+/* Icono 📎 para adjuntar imagen */
+.image-icon-label {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #4a67f6;
+    padding: 6px 8px;
+    user-select: none;
+}
+
+/* Campo oculto de tipo file */
+.hidden-file-input {
+    display: none;
+}
+
+/* === Vista previa lateral de imagen === */
+/* Contenedor de la imagen dentro del input de chat */
+.side-image-preview {
+    position: relative;
+    max-width: 180px;
+    width: 180px;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* Miniatura lateral */
+.side-preview-image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+/* Botón ✕ para eliminar imagen */
+.side-preview-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.side-preview-remove:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Contenedor con animación cuando aparece */
+.image-preview-box {
+    position: relative;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    max-width: 220px;
+    animation: fadeInUp 0.3s ease-in-out;
+}
+
+/* Texto debajo con el nombre del archivo */
+.image-preview-filename {
+    font-size: 0.85rem;
+    color: #444;
+    text-align: center;
+    margin-top: 6px;
+    word-break: break-word;
+}
+
+/* === Modal para imagen ampliada === */
+.image-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(20, 20, 20, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    cursor: zoom-out;
+}
+
+.image-modal-content img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* === Indicador de escritura ("Está escribiendo...") === */
+.typing-indicator {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 8px;
+    margin-left: 4px;
+    padding-left: 12px;
+    animation: blinkTyping 1.5s ease-in-out infinite;
+}
+
+/* === Loader circular === */
+.loader {
+    width: 32px;
+    height: 32px;
+    border: 4px solid #ccc;
+    border-top-color: #4a67f6;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: auto;
+}
+
+/* === Estado del mensaje (✓ entregado, ✓✓ leído) === */
+.read-indicator {
+    font-size: 0.8em;
+    margin-left: 6px;
+    display: inline-block; 
+}
+
+.read-indicator.single {
+    color: #0b0715;
+}
+
+.read-indicator.double {
+    color: #1520c2;
+}
+
+/* === Sidebar de conversaciones === */
+.inbox {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #ffffff;
+    max-height: 70vh;
+    overflow-y: auto;
+    min-width: 200px;
+}
+
+.inbox-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.inbox-list li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.inbox-list li:hover {
+    background-color: #f0f0f0;
+}
+
+.inbox-list li.active {
+    background-color: #eaf3ff;
+    border-left: 4px solid #4a67f6;
+}
+
+
+.conversation-unread-pill {
+    min-width: 28px;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    background-color: #c1426e;
+    border-radius: 999px;
+    text-align: center;
+    margin-left: auto;
+}
+
+/* Elemento de conversación con avatar + texto */
+.conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(135, 90, 217, 0.09);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    border-radius: 16px;
+    margin-bottom: 8px;
+}
+
+/* === 🔵 Indicador de mensajes no leídos en la lista de conversaciones === */
+.unread-badge {
+    width: 10px;
+    /* Tamaño del punto */
+    height: 10px;
+    background-color: #4a67f6;
+    /* Color azul de notificación */
+    border-radius: 50%;
+    /* Forma circular */
+    display: inline-block;
+    margin-left: auto;
+    /* Empuja hacia la derecha */
+    margin-right: 12px;
+    /* Separación del borde */
+}
+
+
+.conversation-item:hover {
+    background-color: #f6f3ff;
+    transform: translateX(1px);
+}
+
+.conversation-list li.active .conversation-item,
+.conversation-item.active {
+    background-color: #f2e9ff;
+    border-left: 4px solid #875ad9;
+}
+
+/* ===== Responsive: tablet and mobile adjustments ===== */
+@media (max-width: 1024px) {
+    .chat-page {
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .chat-panel {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .chat-window {
+        max-height: 60vh;
+    }
+
+    .message-bubble {
+        max-width: 74%;
+        padding: 12px 14px;
+    }
+
+    .conversation-item { padding: 12px; }
+}
+
+@media (max-width: 768px) {
+    .chat-page {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .inbox {
+        order: 2;
+        width: 100%;
+        max-height: 30vh;
+        overflow-x: hidden;
+        border-radius: 14px;
+        padding: 12px;
+    }
+
+    .chat-panel {
+        order: 1;
+        width: 100%;
+        padding: 14px;
+    }
+
+    .chat-window {
+        max-height: 50vh;
+        padding: 12px;
+    }
+
+    .message-bubble {
+        max-width: 88%;
+        font-size: 0.98rem;
+        padding: 12px;
+    }
+
+    .chat-input {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .chat-input button {
+        padding: 10px 16px;
+        font-size: 0.95rem;
+    }
+
+    .side-image-preview { display: none; }
+}
+
+@media (max-width: 480px) {
+    .chat-page { padding: 8px; }
+
+    .message-bubble { max-width: 92%; padding: 10px; }
+
+    .conversation-item { gap: 10px; padding: 10px; }
+
+    .conversation-unread-pill { min-width: 22px; padding: 4px 8px; font-size: 0.7rem; }
+
+    .unread-badge { width: 8px; height: 8px; margin-right: 8px; }
+}
+
+/* Avatar circular */
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Información textual de conversación */
+.conversation-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.conversation-info strong {
+    font-size: 16px;
+    color: #222;
+}
+
+/* Último mensaje con truncado */
+.last-message {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.image-preview-wrapper {
+    margin: 4px 0 10px;
+}
+
+.image-preview-image {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.image-preview-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(20, 20, 20, 0.62);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 24px;
+    padding: 0;
+}
+
+.char-counter {
+    font-size: 0.82rem;
+    color: #666;
+    margin-left: auto;
+}
+
+.voice-recorder {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(135, 90, 217, 0.22);
+    background: #f4efff;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.voice-button:hover {
+    transform: translateY(-1px);
+    background: #ebe3ff;
+}
+
+.voice-button.recording {
+    background: #ffdfe7;
+    border-color: #e35f88;
+}
+
+.voice-duration {
+    font-size: 0.8rem;
+    color: #6a5a8f;
+    font-weight: 600;
+}
+
+[data-bs-theme="dark"] .chat-page {
+    background: linear-gradient(180deg, rgba(12, 18, 31, 0.74) 0%, rgba(11, 16, 28, 0.5) 100%);
+    border-radius: 20px;
+}
+
+[data-bs-theme="dark"] .chat-panel {
+    background: #101827;
+    border-color: rgba(134, 174, 255, 0.22);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+[data-bs-theme="dark"] .chat-window {
+    background: #0b1322;
+    border-color: rgba(124, 157, 224, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+[data-bs-theme="dark"] .chat-window h2,
+[data-bs-theme="dark"] .sender-name,
+[data-bs-theme="dark"] .conversation-info strong {
+    color: #edf3ff;
+}
+
+[data-bs-theme="dark"] .message-bubble {
+    background: #182337;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .message-bubble.mine {
+    background-image: linear-gradient(145deg, #1f3566 0%, #294886 100%);
+}
+
+[data-bs-theme="dark"] .message-bubble.theirs {
+    background: #1a263a;
+}
+
+[data-bs-theme="dark"] .message-text {
+    color: #e7eeff;
+}
+
+[data-bs-theme="dark"] .message-timestamp,
+[data-bs-theme="dark"] .typing-indicator,
+[data-bs-theme="dark"] .last-message,
+[data-bs-theme="dark"] .char-counter,
+[data-bs-theme="dark"] .voice-duration {
+    color: #9eb1d9;
+}
+
+[data-bs-theme="dark"] .bubble-audio {
+    background: #111b2e;
+}
+
+[data-bs-theme="dark"] .chat-input {
+    background: #0f1829;
+    border-top-color: rgba(124, 157, 224, 0.26);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+[data-bs-theme="dark"] .chat-input input[type="text"],
+[data-bs-theme="dark"] input.input-text {
+    background: #101d31;
+    border-color: rgba(124, 157, 224, 0.34);
+    color: #edf3ff;
+}
+
+[data-bs-theme="dark"] .chat-input input[type="text"]::placeholder,
+[data-bs-theme="dark"] input.input-text::placeholder {
+    color: #90a5cf;
+}
+
+[data-bs-theme="dark"] .chat-input button {
+    background: #5a82da;
+    color: #f9fbff;
+}
+
+[data-bs-theme="dark"] .chat-input button:hover {
+    background: #6f95e9;
+}
+
+[data-bs-theme="dark"] .image-icon-label {
+    color: #8bb1ff;
+}
+
+[data-bs-theme="dark"] .image-preview-box,
+[data-bs-theme="dark"] .side-image-preview {
+    background: #111b2d;
+    border-color: rgba(124, 157, 224, 0.32);
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+[data-bs-theme="dark"] .image-preview-remove,
+[data-bs-theme="dark"] .side-preview-remove {
+    background-color: rgba(0, 0, 0, 0.62);
+}
+
+[data-bs-theme="dark"] .image-preview-filename {
+    color: #c2d0ef;
+}
+
+[data-bs-theme="dark"] .read-indicator.single {
+    color: #c8d8fb;
+}
+
+[data-bs-theme="dark"] .read-indicator.double {
+    color: #82b9ff;
+}
+
+[data-bs-theme="dark"] .inbox {
+    background: #101827;
+    border-color: rgba(124, 157, 224, 0.24);
+}
+
+[data-bs-theme="dark"] .inbox-list li {
+    border-bottom-color: rgba(124, 157, 224, 0.2);
+}
+
+[data-bs-theme="dark"] .inbox-list li:hover,
+[data-bs-theme="dark"] .conversation-item:hover {
+    background-color: #17243a;
+}
+
+[data-bs-theme="dark"] .conversation-item {
+    border-bottom-color: rgba(124, 157, 224, 0.2);
+}
+
+[data-bs-theme="dark"] .conversation-list li.active .conversation-item,
+[data-bs-theme="dark"] .conversation-item.active {
+    background-color: #1a2d4b;
+    border-left-color: #74a1ff;
+}
+
+[data-bs-theme="dark"] .avatar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 768px) {
+    .chat-page {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .inbox {
+        min-width: unset;
+        margin-bottom: 20px;
+    }
+
+    .chat-input {
+        flex-direction: column;
+    }
+
+    .chat-input input[type="text"],
+    .chat-input button {
+        width: 100%;
+    }
+
+    .side-image-preview {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .conversation-item {
+        gap: 8px;
+        padding: 6px 10px;
+    }
+
+    .conversation-info strong {
+        font-size: 14px;
+    }
+
+    .last-message {
+        font-size: 0.78rem;
+    }
+}

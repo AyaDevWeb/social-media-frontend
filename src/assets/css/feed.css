@@ -1,0 +1,110 @@
+/* --- FEED --- */
+
+/* 🧱 Contenedor principal del feed */
+.feed__wrapper {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* 📦 Contenido del feed centrado y con fondo */
+.feed__content {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+/* --- AVATAR --- */
+.feed__avatar {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #875ad9;
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+/* 🔔 Banner de nuevas publicaciones */
+.feed__banner {
+    background-color: var(--bs-tertiary-bg);
+    border: 1px solid #875ad9;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    color: var(--bs-body-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.feed__banner--new {
+    background: linear-gradient(135deg, rgba(135, 90, 217, 0.12), rgba(135, 90, 217, 0.22));
+    border-color: #6e47c0;
+    box-shadow: 0 14px 40px rgba(108, 73, 207, 0.08);
+}
+
+.feed__banner-copy {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+}
+
+.feed__banner-copy i {
+    color: #6e47c0;
+    font-size: 1.1rem;
+}
+
+.feed__banner button.btn-refresh {
+    min-width: 120px;
+}
+
+/* 🔄 Botón para cargar nuevas publicaciones */
+.btn-refresh {
+    background-color: #875ad9;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-refresh:hover {
+    background-color: #6a3fc2;
+}
+
+/* 📱 Ajustes responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+    .feed__content {
+        padding: 1rem;
+    }
+
+    .btn-refresh {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.75rem;
+    }
+}
+
+/* Tablet adjustments */
+@media (max-width: 1024px) {
+    .feed__content { padding: 1.25rem; }
+    .feed__avatar { width: 80px; height: 80px; }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .feed__wrapper { padding-top: 1rem; padding-bottom: 1rem; }
+    .feed__content { padding: 0.75rem; }
+    .feed__avatar { width: 64px; height: 64px; }
+    .feed__banner { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .feed__banner button.btn-refresh { width: 100%; }
+}

@@ -1,0 +1,194 @@
+/* --- NAVBAR RESPONSIVE CON DROPDOWN --- */
+
+/* Contenedor principal */
+.nav__topbar {
+    background: linear-gradient(90deg, rgba(135,90,217,0.12), rgba(135,90,217,0.06));
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(135,90,217,0.12);
+    padding: 0.6rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+.topbar__logo-img {
+    height: 60px;
+    object-fit: contain;
+}
+
+/* Enlaces de navegación */
+.topbar__link {
+    color: rgba(12,12,34,0.9);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.18s ease, transform 0.15s ease;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+.topbar__link:hover {
+    color: #6e47c0;
+    transform: translateY(-1px);
+    background: rgba(135,90,217,0.03);
+}
+
+.topbar__link.active {
+    color: #762ed0;
+    background: linear-gradient(90deg, rgba(135,90,217,0.08), rgba(135,90,217,0.03));
+}
+
+/* Badge de mensajes no leídos */
+.topbar__chat {
+    position: relative;
+}
+
+.topbar__badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background-color: #c1426e;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(193,66,110,0.14);
+}
+
+/* Small attention animation for new messages */
+.topbar__badge.animate {
+    animation: badgePop 1.2s ease-in-out infinite;
+}
+
+@keyframes badgePop {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.18); }
+    60% { transform: scale(0.98); }
+    100% { transform: scale(1); }
+}
+
+/* Perfil y dropdown */
+.topbar__profile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    color: var(--bs-body-color);
+}
+
+.topbar__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(135,90,217,0.85);
+    box-shadow: 0 6px 18px rgba(135,90,217,0.06);
+}
+
+.topbar__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.topbar__name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--bs-body-color);
+}
+
+.topbar__role {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+/* Responsive ajustes */
+@media (max-width: 768px) {
+    .topbar__logo-img {
+        height: 50px;
+    }
+
+    .topbar__name {
+        font-size: 0.85rem;
+    }
+
+    .topbar__role {
+        font-size: 0.75rem;
+    }
+
+    .topbar__link {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Compact nav: show icons prominently, reduce text weight */
+    .topbar__link {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+        gap: 6px;
+    }
+
+    .topbar__link i { font-size: 1.05rem; }
+
+    .topbar__badge { top: -4px; right: -6px; min-width: 18px; height: 18px; font-size: 0.68rem; }
+
+    .topbar__avatar { width: 36px; height: 36px; }
+}
+
+/* Dropdown overrides to match site visuals */
+.dropdown-menu {
+    border-radius: 12px;
+    border: 1px solid rgba(135,90,217,0.08);
+    box-shadow: 0 10px 30px rgba(28,17,57,0.06);
+    padding: 8px;
+}
+.dropdown-item {
+    color: #2b2b42;
+    font-weight: 600;
+}
+.dropdown-item:hover {
+    background: rgba(135,90,217,0.04);
+}
+
+/* Profile dropdown header */
+.profile-dropdown-header {
+    background: linear-gradient(90deg, rgba(135,90,217,0.03), rgba(135,90,217,0.01));
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+.dropdown-profile-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(135,90,217,0.12);
+}
+.dropdown-profile-name {
+    font-weight: 700;
+    color: #231f3a;
+}
+
+/* Tweak profile button appearance */
+.topbar__profile {
+    padding: 6px 8px;
+    border-radius: 10px;
+}
+.topbar__profile:hover {
+    background: rgba(135,90,217,0.03);
+}
+
+@media (max-width: 576px) {
+    .topbar__info { display: none; }
+    .dropdown-profile-name { font-size: 0.95rem; }
+    .dropdown-profile-avatar { width: 40px; height: 40px; }
+}
